@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Carlos Medina Ríos — Medicina General y Laboral</title>
+<style>
+  :root{
+    --azul-profundo:#0F3B63;
+    --azul-primario:#1F6FB2;
+    --azul-suave:#E8F1FA;
+    --azul-medio:#5FA8D3;
+    --gris:#4A5A68;
+    --linea:#D5E0EA;
+    --blanco:#FFFFFF;
+    --wa:#1A8A4A;
+    --wa-hover:#147239;
+    --ambar:#8A5E00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--blanco);color:var(--azul-profundo);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+  /* Cabecera */
+  header{position:sticky;top:0;z-index:20;background:var(--blanco);border-bottom:1px solid var(--linea)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .marca{font-weight:700;color:var(--azul-profundo);text-decoration:none;font-size:16px;letter-spacing:-.2px}
+  nav{display:flex;gap:30px}
+  nav a{color:var(--gris);text-decoration:none;font-size:14.5px;font-weight:500}
+  nav a:hover{color:var(--azul-primario)}
+
+  /* Botones */
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15.5px;transition:background .2s}
+  .btn:hover{background:var(--wa-hover)}
+  .btn-linea{display:inline-flex;align-items:center;color:var(--azul-primario);text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15.5px;border:1.5px solid var(--azul-primario)}
+  .btn-linea:hover{background:var(--azul-primario);color:#fff}
+
+  /* Hero */
+  .hero{padding:80px 0 96px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .etiqueta{font-size:12.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--azul-primario);margin-bottom:22px}
+  h1{font-size:60px;line-height:1.02;letter-spacing:-2px;font-weight:800;color:var(--azul-profundo);margin-bottom:26px}
+  h1 span{color:var(--azul-primario)}
+  .lead{font-size:18.5px;color:var(--gris);max-width:500px;margin-bottom:34px}
+  .acciones{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .estado{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--gris)}
+  .estado b{width:9px;height:9px;border-radius:50%;background:#A9B7C4;display:inline-block}
+  .estado.abierto b{background:var(--wa);box-shadow:0 0 0 4px rgba(26,138,74,.18)}
+  .estado strong{color:var(--azul-profundo);font-weight:600}
+
+  /* Mockup de chat */
+  .chat{background:var(--azul-suave);border:1px solid var(--linea);border-radius:18px;overflow:hidden;max-width:420px;margin-left:auto;width:100%}
+  .chat-head{background:var(--azul-profundo);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .chat-head i{width:38px;height:38px;border-radius:50%;background:var(--azul-primario);display:block;flex:0 0 38px}
+  .chat-head strong{display:block;font-size:15px;line-height:1.2}
+  .chat-head small{font-size:12.5px;opacity:.8}
+  .chat-body{padding:22px 18px 26px;display:flex;flex-direction:column;gap:12px}
+  .burbuja{max-width:82%;padding:11px 14px;border-radius:14px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .burbuja.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+  .burbuja.out{background:#D9F2E1;align-self:flex-end;border-bottom-right-radius:4px}
+  .burbuja small{display:block;font-size:11.5px;color:var(--gris);margin-top:4px;text-align:right}
+  .etiq-bot{align-self:flex-start;font-size:11.5px;font-weight:600;color:var(--azul-primario);background:#fff;border:1px solid var(--linea);padding:4px 10px;border-radius:999px}
+  .chat-foot{padding:0 18px 18px}
+  .chat-foot .btn{width:100%;justify-content:center}
+  .chat-nota{font-size:12.5px;color:var(--gris);text-align:center;margin-top:10px}
+
+  /* Franja de datos */
+  .datos{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .datos .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .datos div{padding:34px 16px;border-left:1px solid var(--linea);text-align:center}
+  .datos div:first-child{border-left:0}
+  .datos b{display:block;font-size:28px;letter-spacing:-.6px;color:var(--azul-primario);font-weight:800}
+  .datos span{font-size:14px;color:var(--gris)}
+
+  /* Secciones */
+  section{padding:110px 0}
+  h2{font-size:42px;line-height:1.08;letter-spacing:-1.2px;font-weight:800;color:var(--azul-profundo);margin-bottom:18px}
+  .sub{font-size:18px;color:var(--gris);max-width:600px;margin-bottom:60px}
+
+  /* Quién */
+  .quien .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .retrato{position:relative;aspect-ratio:4/5;border-radius:6px;background:var(--azul-suave);border:1px solid var(--linea);overflow:hidden}
+  .retrato img{width:100%;height:100%;object-fit:cover;display:block}
+  .retrato .rotulo{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--gris);padding:6px 12px;border-radius:4px;font-size:13px;border:1px solid var(--linea)}
+  .quien .sub{margin-bottom:0}
+  .credenciales{border-top:1px solid var(--azul-profundo);margin-top:36px}
+  .cred{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--linea)}
+  .cred dt{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--azul-primario)}
+  .cred dd{font-size:17px;color:var(--azul-profundo)}
+  .cred dd small{display:block;color:var(--gris);font-size:14.5px;margin-top:4px}
+  .verificar{display:inline-block;margin-top:22px;font-size:15px;font-weight:600;color:var(--azul-primario);text-decoration:none;border-bottom:1.5px solid var(--azul-primario);padding-bottom:2px}
+
+  /* Horarios y ubicación */
+  .atencion{background:var(--azul-suave)}
+  .atencion .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .atencion .sub{margin-bottom:0}
+  .tabla{border-top:1px solid var(--azul-profundo)}
+  .fila{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--linea);font-size:16px}
+  .fila span:first-child{font-weight:600;color:var(--azul-profundo)}
+  .fila span:last-child{color:var(--gris);text-align:right}
+  .fila.pend span:last-child{color:var(--ambar);font-weight:600}
+  .mapa{margin-top:36px;height:230px;border-radius:6px;background:var(--linea);position:relative;overflow:hidden}
+  .mapa i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--azul-primario);box-shadow:0 0 0 8px rgba(31,111,178,.2)}
+  .dir{margin-top:18px;font-size:16px}
+  .dir b{color:var(--azul-profundo)}
+
+  /* Servicios */
+  .servicios .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:80px}
+  .servicios .sub{margin-bottom:0}
+  .indice{list-style:none;counter-reset:s;border-top:1px solid var(--azul-profundo)}
+  .indice li{counter-increment:s;display:flex;gap:22px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--linea);font-size:19px;font-weight:500;color:var(--azul-profundo)}
+  .indice li::before{content:"0" counter(s);font-size:13px;font-weight:700;color:var(--azul-primario);min-width:26px;letter-spacing:1px}
+  .nota{margin-top:30px;color:var(--gris);font-size:15px;max-width:560px}
+
+  /* Cierre */
+  .cierre{background:var(--azul-profundo);color:#fff;padding:120px 0}
+  .cierre .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end}
+  .cierre h2{color:#fff;font-size:54px;letter-spacing:-1.6px;margin-bottom:0}
+  .cierre p{font-size:18px;opacity:.85;margin-bottom:34px;max-width:440px}
+  .cierre .btn{font-size:16.5px;padding:18px 32px}
+  .cierre .urg{margin-top:40px;font-size:14px;opacity:.75;max-width:640px;grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:26px}
+
+  footer{background:var(--blanco);padding:32px 0;border-top:1px solid var(--linea)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--gris)}
+  footer b{color:var(--azul-profundo)}
+
+  @media (max-width:960px){
+    .wrap{padding:0 22px}
+    .hero{padding:56px 0 72px}
+    .hero .wrap,.quien .wrap,.atencion .wrap,.servicios .wrap,.cierre .wrap{grid-template-columns:1fr;gap:48px}
+    h1{font-size:44px}
+    h2{font-size:34px}
+    .cierre h2{font-size:40px}
+    .chat{margin:0 auto}
+    .datos .wrap{grid-template-columns:1fr 1fr}
+    .datos div:nth-child(3){border-left:0}
+    .datos div:nth-child(n+3){border-top:1px solid var(--linea)}
+    section{padding:80px 0}
+    nav{display:none}
+    .cred{grid-template-columns:1fr;gap:6px}
+    .retrato{aspect-ratio:4/3}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#inicio">Consultorio Dr. Carlos Medina</a>
+    <nav>
+      <a href="#quien">Quién atiende</a>
+      <a href="#atencion">Horarios</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <p class="etiqueta">Medicina general y laboral</p>
+        <h1>Atención médica con <span>tiempo para escucharte.</span></h1>
+        <p class="lead">Soy el Dr. Carlos Medina. Explico cada diagnóstico con calma y te digo claramente qué sigue.</p>
+        <div class="acciones">
+          <a class="btn" href="https://wa.me/573000000000" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+          <a class="btn-linea" href="#atencion">Ver horarios</a>
+        </div>
+        <p class="estado" id="estado"><b></b><span>Consulta en <strong>Ciudad Ejemplo</strong> · Lunes a sábado</span></p>
+      </div>
+
+      <div class="chat" aria-label="Ejemplo de conversación con el asistente de WhatsApp">
+        <div class="chat-head">
+          <i></i>
+          <div>
+            <strong>Consultorio Dr. Medina</strong>
+            <small>Asistente automático · en línea</small>
+          </div>
+        </div>
+        <div class="chat-body">
+          <span class="etiq-bot">Ejemplo de conversación</span>
+          <div class="burbuja out">Hola, ¿tienen cita para mañana por la mañana?<small>9:12 a. m.</small></div>
+          <div class="burbuja in">Hola, soy el asistente automático del consultorio. Te ayudo a agendar. Mañana tenemos espacios de 8:30 a 12:00. ¿Qué horario te funciona?<small>9:12 a. m.</small></div>
+          <div class="burbuja out">A las 10, por favor.<small>9:13 a. m.</small></div>
+          <div class="burbuja in">Listo. Te dejo la solicitud para 10:00 a. m. y el consultorio la confirma contigo. Para urgencias, llama al 123.<small>9:13 a. m.</small></div>
+        </div>
+        <div class="chat-foot">
+          <a class="btn" href="https://wa.me/573000000000" target="_blank" rel="noopener">Escribir ahora</a>
+          <p class="chat-nota">Así responde el asistente. Cuando se necesita una persona, te la pasa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="datos">
+    <div class="wrap">
+      <div><b>10+</b><span>años de práctica</span></div>
+      <div><b>2</b><span>áreas: general y laboral</span></div>
+      <div><b>Lun–Sáb</b><span>atención presencial</span></div>
+      <div><b>24/7</b><span>solicitudes por WhatsApp</span></div>
+    </div>
+  </div>
+
+  <section class="quien" id="quien">
+    <div class="wrap">
+      <div>
+        <p class="etiqueta">Quién te atiende</p>
+        <h2>Datos que puedes comprobar.</h2>
+        <p class="sub">La confianza en salud se construye con información verificable. Aquí están mis datos.</p>
+        <div class="retrato">
+          <img src="referencia-doctor.png" alt="Imagen de referencia, no es el doctor">
+          <span class="rotulo">Imagen de referencia · reemplazar por foto real</span>
+        </div>
+      </div>
+      <div>
+        <dl class="credenciales">
+          <div class="cred">
+            <dt>Formación</dt>
+            <dd>Médico cirujano<small>Universidad Ejemplo · Especialización en medicina laboral</small></dd>
+          </div>
+          <div class="cred">
+            <dt>Registro</dt>
+            <dd>N.º 00000000<small>Consultable en el RETHUS</small></dd>
+          </div>
+          <div class="cred">
+            <dt>Experiencia</dt>
+            <dd>Más de 10 años<small>Consulta general y salud ocupacional</small></dd>
+          </div>
+        </dl>
+        <a class="verificar" href="#">Verificar mi registro en el RETHUS →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="atencion" id="atencion">
+    <div class="wrap">
+      <div>
+        <p class="etiqueta">Horarios</p>
+        <h2>Cuándo puedes venir.</h2>
+        <p class="sub">Consulta médica general y laboral de lunes a sábado. Confirma tu cita por WhatsApp.</p>
+        <div class="tabla">
+          <div class="fila"><span>Lunes a viernes</span><span>8:30 a. m. – 12:00 m. · 2:00 – 5:00 p. m.</span></div>
+          <div class="fila"><span>Sábados</span><span>8:30 a. m. – 12:00 m.</span></div>
+          <div class="fila pend"><span>Domingos</span><span>[confirmar horario]</span></div>
+          <div class="fila"><span>Laboratorio</span><span>Lun, mar, jue y vie · 7:30 – 10:00 a. m.</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="etiqueta">Ubicación</p>
+        <h2>Dónde estamos.</h2>
+        <p class="sub">Fácil de llegar, con parqueo cercano.</p>
+        <div class="mapa"><i></i></div>
+        <p class="dir"><b>Calle 00 # 00-00</b> · Ciudad Ejemplo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="wrap">
+      <div>
+        <p class="etiqueta">Servicios</p>
+        <h2>Lo que puedes resolver aquí.</h2>
+        <p class="sub">Atención presencial con seguimiento claro, sin procedimientos que no necesitas.</p>
+      </div>
+      <div>
+        <ol class="indice">
+          <li>Consulta de medicina general</li>
+          <li>Consulta de medicina laboral</li>
+          <li>Toma de muestras de laboratorio</li>
+          <li>Enfermería: inyectología y medicamentos</li>
+          <li>Cirugías menores</li>
+          <li>Ecografías</li>
+        </ol>
+        <p class="nota">Procedimientos estéticos disponibles bajo valoración previa. Consulta antes de agendar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" id="contacto">
+    <div class="wrap">
+      <h2>¿Quieres agendar tu cita?</h2>
+      <div>
+        <p>Escribe por WhatsApp en cualquier momento. El asistente te responde al instante y el consultorio confirma tu cita.</p>
+        <a class="btn" href="https://wa.me/573000000000" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <p class="urg">Si tienes una urgencia médica, no esperes una respuesta: llama al 123 o acude al servicio de urgencias más cercano.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Dr. Carlos Medina Ríos</b> · Tel. 300 000 0000</span>
+    <span>Propuesta de diseño · datos de ejemplo</span>
+  </div>
+</footer>
+
+<script>
+  /* Estado "abierto ahora" según la hora de Bogotá. Si falla, se queda el texto base. */
+  (function(){
+    try{
+      var ahora = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Bogota"}));
+      var dia = ahora.getDay();
+      var m = ahora.getHours()*60 + ahora.getMinutes();
+      var tramos = null;
+      if(dia>=1 && dia<=5) tramos = [[510,720],[840,1020]];
+      if(dia===6) tramos = [[510,720]];
+      var abierto = tramos && tramos.some(function(t){return m>=t[0] && m<t[1];});
+      var el = document.getElementById("estado");
+      if(!el) return;
+      var texto = abierto ? "Abierto ahora" : "Cerrado ahora";
+      el.classList.toggle("abierto", !!abierto);
+      el.querySelector("span").innerHTML = "<strong>"+texto+"</strong> · Consulta en Ciudad Ejemplo";
+    }catch(e){}
+  })();
+</script>
+
+</body>
+</html>
